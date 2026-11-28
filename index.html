@@ -24,32 +24,44 @@ a{color:var(--primary);text-decoration:none}
 a:hover{text-decoration:underline}
 .container{max-width:1000px;margin:0 auto;padding:0 20px}
 [hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+
+/* Skip link for keyboard and screen-reader users */
+.skip{position:absolute;left:-9999px;top:8px;background:#FFFFFF;color:var(--primary);padding:8px 12px;border-radius:6px;z-index:30;font-weight:600}
+.skip:focus{left:12px}
 
 /* Navigation */
 .nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);border-bottom:1px solid var(--border)}
 .nav-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0}
 .brand{font-weight:700;color:var(--primary);font-size:1.05rem}
-.nav-links{display:flex;flex-wrap:wrap;gap:16px}
-.nav-links a{color:var(--text);font-size:.92rem}
+.nav-links{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.nav-links a{color:var(--text);font-size:.92rem;transition:color .2s;padding-bottom:2px;border-bottom:2px solid transparent}
 .nav-links a:hover{color:var(--secondary);text-decoration:none}
+.nav-links a.active{color:var(--primary);font-weight:700;border-bottom-color:var(--tertiary)}
+.nav-links a.nav-cta{background:var(--primary);color:#FFFFFF;padding:6px 12px;border-radius:6px;border-bottom:none}
+.nav-links a.nav-cta:hover{background:var(--secondary);color:#FFFFFF}
 
 /* Hero */
-.hero{background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);color:#FFFFFF;padding:84px 0 64px}
+.hero{background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);background-size:200% 200%;color:#FFFFFF;padding:84px 0 64px;animation:heroShift 14s ease infinite}
+@keyframes heroShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.hero-photo{width:200px;height:200px;border-radius:50%;overflow:hidden;border:4px solid rgba(255,255,255,.85);box-shadow:0 12px 32px rgba(0,0,0,.25);background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:700;color:#FFFFFF;flex-shrink:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
 .badge{display:inline-block;background:var(--tertiary);color:var(--primary);font-size:.85rem;font-weight:600;padding:4px 12px;border-radius:999px;margin-bottom:18px}
 .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:12px}
 .hero .tagline{font-size:clamp(1.05rem,2.2vw,1.3rem);opacity:.95;max-width:720px}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:.95rem;border:2px solid #FFFFFF;color:#FFFFFF}
-.btn:hover{text-decoration:none;opacity:.9}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:.95rem;border:2px solid #FFFFFF;color:#FFFFFF;background:transparent;cursor:pointer;font-family:inherit;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .btn-solid{background:#FFFFFF;color:var(--primary)}
 .btn-outline{background:transparent}
 .focus-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .focus-tags span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:5px 12px;border-radius:999px;font-size:.85rem}
 
 /* Sections */
-section.block{padding:64px 0;border-bottom:1px solid var(--border)}
+section.block{padding:64px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px}
 section.block:last-of-type{border-bottom:none}
-.eyebrow{color:var(--secondary);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.eyebrow{color:#1E7BC4;font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
 h2{font-size:clamp(1.5rem,3vw,2rem);color:var(--primary);margin-bottom:24px}
 h3{font-size:1.1rem;color:var(--text)}
 p+p{margin-top:14px}
@@ -57,15 +69,17 @@ p+p{margin-top:14px}
 
 /* Stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:32px}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:left;border-top:4px solid var(--tertiary)}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:left;border-top:4px solid var(--tertiary);transition:transform .25s ease,box-shadow .25s ease}
+.stat:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(11,61,145,.12)}
 .stat .value{font-size:1.7rem;font-weight:800;color:var(--primary);line-height:1.1}
 .stat .label{color:var(--muted);font-size:.9rem;margin-top:6px}
 
 /* Experience */
 .timeline{display:flex;flex-direction:column;gap:18px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;box-shadow:0 1px 3px rgba(11,61,145,.06)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;box-shadow:0 1px 3px rgba(11,61,145,.06);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,61,145,.12)}
 .role-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
-.period{color:var(--secondary);font-weight:600;font-size:.9rem}
+.period{color:#1E7BC4;font-weight:600;font-size:.9rem}
 .company{color:var(--muted);font-size:.95rem;margin:2px 0 10px}
 .card ul{padding-left:20px}
 .card li{margin:6px 0;color:var(--text)}
@@ -88,20 +102,40 @@ p+p{margin-top:14px}
 .contact p{opacity:.92}
 .contact .btn-row{justify-content:center}
 
+/* Back to top */
+.to-top{position:fixed;right:18px;bottom:18px;background:var(--primary);color:#FFFFFF;border:none;border-radius:999px;padding:10px 16px;font-size:.9rem;font-family:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:9}
+.to-top.show{opacity:1;pointer-events:auto}
+
 /* Footer */
 footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
 
 /* Error banner */
 #error{margin:24px auto;max-width:900px;background:#FDECEC;border:1px solid #E4A3A3;color:#7A1F1F;padding:14px 18px;border-radius:10px}
 
-@media (max-width:640px){
-  .nav-links{gap:10px}
+/* Scroll reveal (only applied when JavaScript runs) */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:720px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-photo{margin:0 auto;width:150px;height:150px;font-size:2.2rem}
+  .btn-row,.focus-tags{justify-content:center}
+  .nav-links{gap:12px}
   .nav-links a{font-size:.85rem}
   section.block{padding:48px 0}
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .hero{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.card,.stat,.to-top{transition:none}
 }
 </style>
 </head>
 <body id="top">
+
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="container nav-inner">
@@ -119,14 +153,20 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
 
 <div id="error" class="container" hidden></div>
 
-<main>
+<main id="main">
   <section class="hero">
-    <div class="container">
-      <span class="badge" id="availability"></span>
-      <h1 id="headline"></h1>
-      <p class="tagline" id="tagline"></p>
-      <div class="btn-row" id="hero-buttons"></div>
-      <div class="focus-tags" id="focus"></div>
+    <div class="container hero-grid">
+      <div>
+        <span class="badge" id="availability"></span>
+        <h1 id="headline"></h1>
+        <p class="tagline" id="tagline"></p>
+        <div class="btn-row" id="hero-buttons"></div>
+        <div class="focus-tags" id="focus"></div>
+      </div>
+      <div class="hero-photo" id="hero-photo">
+        <img id="photo" alt="Professional photo of Sayed Sheikh" hidden>
+        <span id="initials"></span>
+      </div>
     </div>
   </section>
 
@@ -190,6 +230,8 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
   </section>
 </main>
 
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">Top ↑</button>
+
 <footer>
   <div class="container" id="footer-text"></div>
 </footer>
@@ -225,6 +267,10 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
     return Array.isArray(value) ? value : [];
   }
 
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
   function showError(message) {
     var box = byId("error");
     if (box) {
@@ -232,6 +278,11 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
       box.textContent = message;
     }
     if (window.console) console.error(message);
+  }
+
+  function initials(name) {
+    var parts = String(name || "").trim().split(/\s+/);
+    return parts.slice(0, 2).map(function (p) { return p.charAt(0); }).join("").toUpperCase();
   }
 
   function renderSite(data) {
@@ -246,6 +297,20 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
     setText("availability", profile.availability);
     setText("headline", profile.headline);
     setText("tagline", profile.tagline);
+    setText("initials", initials(profile.name));
+
+    var photo = byId("photo");
+    if (photo && profile.photo) {
+      photo.onload = function () {
+        photo.hidden = false;
+        var initialsEl = byId("initials");
+        if (initialsEl) initialsEl.hidden = true;
+      };
+      photo.onerror = function () {
+        photo.hidden = true;
+      };
+      photo.src = profile.photo;
+    }
 
     var buttons = [];
     if (profile.email) buttons.push('<a class="btn btn-solid" href="mailto:' + esc(profile.email) + '">Email me</a>');
@@ -256,6 +321,17 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
     setHtml("focus", arr(data.focus).map(function (f) {
       return "<span>" + esc(f) + "</span>";
     }).join(""));
+
+    // Download CV link in the navigation bar (only if a CV file is set)
+    var navLinks = document.querySelector(".nav-links");
+    if (navLinks && profile.cvUrl) {
+      var cvLink = document.createElement("a");
+      cvLink.className = "nav-cta";
+      cvLink.href = profile.cvUrl;
+      cvLink.setAttribute("download", "");
+      cvLink.textContent = "Download CV";
+      navLinks.appendChild(cvLink);
+    }
   }
 
   function renderAbout(data) {
@@ -266,7 +342,12 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
 
   function renderStats(data) {
     setHtml("stats-grid", arr(data.stats).map(function (s) {
-      return '<div class="stat"><div class="value">' + esc(s.value) +
+      var value = String(s.value === undefined ? "" : s.value);
+      var countable = /^\d+\+?$/.test(value);
+      var attrs = countable
+        ? ' data-count="' + esc(parseInt(value, 10)) + '" data-suffix="' + esc(value.replace(/^\d+/, "")) + '"'
+        : "";
+      return '<div class="stat"><div class="value"' + attrs + '>' + esc(value) +
              '</div><div class="label">' + esc(s.label) + '</div></div>';
     }).join(""));
   }
@@ -325,12 +406,107 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
 
     var buttons = [];
     if (profile.email) buttons.push('<a class="btn btn-solid" href="mailto:' + esc(profile.email) + '">Email me</a>');
+    if (profile.email) buttons.push('<button class="btn btn-outline" id="copy-email" type="button">Copy email address</button>');
     if (profile.linkedin) buttons.push('<a class="btn btn-outline" href="' + esc(profile.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>');
     if (profile.github) buttons.push('<a class="btn btn-outline" href="' + esc(profile.github) + '" target="_blank" rel="noopener">GitHub</a>');
     if (profile.cvUrl) buttons.push('<a class="btn btn-outline" href="' + esc(profile.cvUrl) + '" download>Download CV</a>');
     setHtml("contact-buttons", buttons.join(""));
 
     setText("footer-text", "© " + new Date().getFullYear() + " " + (profile.name || "") + ". Built on GitHub Pages.");
+
+    var copyBtn = byId("copy-email");
+    if (copyBtn && profile.email) {
+      copyBtn.addEventListener("click", function () {
+        var original = copyBtn.textContent;
+        function done(text) {
+          copyBtn.textContent = text;
+          setTimeout(function () { copyBtn.textContent = original; }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(profile.email)
+            .then(function () { done("Copied"); })
+            .catch(function () { done(profile.email); });
+        } else {
+          done(profile.email);
+        }
+      });
+    }
+  }
+
+  function countUp(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    if (isNaN(target) || prefersReducedMotion()) return;
+    var start = null;
+    var duration = 1200;
+    function step(timestamp) {
+      if (start === null) start = timestamp;
+      var progress = Math.min((timestamp - start) / duration, 1);
+      el.textContent = Math.round(target * progress) + suffix;
+      if (progress < 1) window.requestAnimationFrame(step);
+    }
+    el.textContent = "0" + suffix;
+    window.requestAnimationFrame(step);
+  }
+
+  function addReveal() {
+    if (prefersReducedMotion() || !("IntersectionObserver" in window)) return;
+    var targets = document.querySelectorAll(
+      "section.block .eyebrow, section.block h2, .card, .stat, .list-plain li, .about p, .contact"
+    );
+    Array.prototype.forEach.call(targets, function (el) { el.classList.add("reveal"); });
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add("in");
+        var counter = el.querySelector("[data-count]");
+        if (counter) countUp(counter);
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.12 });
+
+    Array.prototype.forEach.call(targets, function (el) { observer.observe(el); });
+  }
+
+  function setupNavHighlight() {
+    if (!("IntersectionObserver" in window)) return;
+    var links = document.querySelectorAll('.nav-links a[href^="#"]:not(.nav-cta)');
+    var sections = [];
+    Array.prototype.forEach.call(links, function (link) {
+      var section = byId(link.getAttribute("href").slice(1));
+      if (section) sections.push({ link: link, section: section });
+    });
+    if (!sections.length) return;
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        sections.forEach(function (item) {
+          item.link.classList.toggle("active", item.section === entry.target);
+        });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+
+    sections.forEach(function (item) { observer.observe(item.section); });
+  }
+
+  function setupToTop() {
+    var button = byId("to-top");
+    if (!button) return;
+    button.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    });
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        button.classList.toggle("show", window.scrollY > 600);
+        ticking = false;
+      });
+    }, { passive: true });
   }
 
   function renderAll(data) {
@@ -343,6 +519,9 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
     renderCerts(data);
     renderLanguages(data);
     renderContact(data);
+    addReveal();
+    setupNavHighlight();
+    setupToTop();
   }
 
   function init() {
