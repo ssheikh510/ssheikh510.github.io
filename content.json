@@ -1,0 +1,148 @@
+{
+  "site": {
+    "title": "Sayed Sheikh | Senior Business Operations Leader",
+    "description": "Senior business operations leader scaling multi-brand food and beverage operations in Kuwait. KPI systems, workforce scaling, delivery operations and AI-assisted reporting."
+  },
+  "profile": {
+    "name": "Sayed Sheikh",
+    "headline": "Senior Business Operations Leader",
+    "tagline": "Scaling multi-brand F&B operations: teams, delivery, KPIs and operating systems.",
+    "location": "Kuwait",
+    "email": "ssheikh510@gmail.com",
+    "phone": "+965 6637 9910",
+    "linkedin": "https://linkedin.com/in/sayed-sheikh510",
+    "github": "https://github.com/ssheikh510",
+    "cvUrl": "cv.pdf",
+    "availability": "Open to senior operations leadership roles"
+  },
+  "stats": [
+    { "value": "5", "label": "Brands in one operating portfolio" },
+    { "value": "80+", "label": "Employees across 13 departments" },
+    { "value": "22 to 80+", "label": "Workforce scaled in one role" },
+    { "value": "3 to 16", "label": "Delivery drivers added" },
+    { "value": "15+", "label": "Years across industries" }
+  ],
+  "about": [
+    "I run operations for a five-brand food and beverage portfolio in Kuwait, covering three branches, two dark stores, a central kitchen and delivery operations. My work sits where business priorities meet daily execution: staffing, production, logistics, customer service and the reporting that shows whether it is all working.",
+    "Over 15 years across F&B, hospitality, telecom, financial services and retail, I have scaled teams, built operating procedures and introduced KPI dashboards that management uses to make decisions. I combine hands-on operational leadership with performance oversight and practical automation, including AI-assisted reporting."
+  ],
+  "focus": [
+    "Multi-brand operations",
+    "Workforce scaling",
+    "KPI and dashboard design",
+    "Delivery and logistics",
+    "SOPs and compliance",
+    "Process automation"
+  ],
+  "experience": [
+    {
+      "role": "Operations Manager",
+      "company": "Butterfly Chocolate",
+      "location": "Kuwait",
+      "period": "Dec 2024 to Present",
+      "bullets": [
+        "Lead operational execution across five brands: Butterfly Chocolate, Adachi Luxury Chocolate, Mafroukeh, Spring and Elu Chocolatier.",
+        "Oversee 80+ employees across 13 departments, three branches, two dark stores and one central kitchen.",
+        "Scaled the workforce from 22 to 80+ employees while limiting the increase in salary costs to about 56%.",
+        "Expanded the delivery fleet from 3 to 16 drivers, increasing capacity and coverage.",
+        "Redesigned delivery-slot availability from three-hour windows to 30-minute windows, improving scheduling flexibility.",
+        "Developed SOPs and policies covering leave planning, workplace and fire safety, attendance, productivity and accountability.",
+        "Built KPI dashboards for attendance, call-centre productivity, driver performance and delivery activity.",
+        "Work with the CEO on IT systems, automation and connected workflows, and with finance on operational and payment matters.",
+        "Contributed to revenue growth from about KWD 400,000 to KWD 1.2 to 1.5 million per year, working with senior management."
+      ]
+    },
+    {
+      "role": "Operations Manager",
+      "company": "MB Chocolate Co.",
+      "location": "Kuwait",
+      "period": "Jul 2022 to Nov 2024",
+      "bullets": [
+        "Managed operations for a single-brand chocolate business with one central production kitchen and one retail shop.",
+        "Led an operating workforce of 150+ employees across production, procurement, inventory and logistics.",
+        "Worked with the accountant on P&L management and operational financial monitoring.",
+        "Introduced cost-control and process-improvement measures that reduced employment and operating costs by about 10 to 15%."
+      ]
+    },
+    {
+      "role": "Business Operations Head",
+      "company": "Homeflic Living Pvt. Ltd.",
+      "location": "India",
+      "period": "Sep 2020 to Jun 2022",
+      "bullets": [
+        "Led business operations across Homeflic Living and a sister company in education services and PG accommodation.",
+        "Coordinated operating processes, workforce and cross-functional execution across both business areas.",
+        "Worked with marketing and product teams on customer engagement, campaigns and service improvements."
+      ]
+    },
+    {
+      "role": "District Manager",
+      "company": "Costa Coffee",
+      "location": "New Delhi, India",
+      "period": "Oct 2018 to May 2020",
+      "bullets": [
+        "Managed district sales, service quality and operational performance across seven districts.",
+        "Led and developed a team of 50+ employees, aligning execution with company objectives.",
+        "Introduced cost-saving initiatives that reduced overall expenses by about 7%.",
+        "Developed district performance metrics and supported growth planning."
+      ]
+    },
+    {
+      "role": "Branch Manager",
+      "company": "Modern Exchange LLC",
+      "location": "Oman",
+      "period": "Jul 2017 to Sep 2018",
+      "bullets": [
+        "Directed branch operations and led a team of 15 in a customer-facing financial services environment.",
+        "Managed branch performance against revenue targets and budget controls.",
+        "Contributed to a reported 20% improvement in customer satisfaction through service and loyalty initiatives."
+      ]
+    },
+    {
+      "role": "Territory Sales Manager",
+      "company": "Idea Cellular Ltd.",
+      "location": "India",
+      "period": "Jun 2011 to May 2017",
+      "bullets": [
+        "Managed territory sales execution, channel relationships and market development in telecommunications.",
+        "Exceeded territory sales targets by 30% in the 2013 to 14 and 2016 to 17 financial years.",
+        "Collaborated with marketing and product teams on promotional campaigns and customer retention."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Operations and leadership",
+      "items": ["Multi-unit and multi-brand operations", "Workforce planning", "Central kitchen and production", "Logistics and fleet management", "Procurement and inventory oversight", "Recruitment and organisational development", "Cost optimisation"]
+    },
+    {
+      "group": "Analytics and systems",
+      "items": ["KPI design", "Performance dashboards", "Foodics", "Ordable", "Respond.io and VoIP", "AI-assisted reporting", "HTML, JavaScript, D3.js"]
+    },
+    {
+      "group": "AI tools",
+      "items": ["ChatGPT", "Google Gemini", "Claude", "Qwen"]
+    }
+  ],
+  "education": [
+    { "degree": "MBA, Marketing and Human Resources", "school": "Jaipur National University", "period": "2019 to 2021", "note": "First Class" },
+    { "degree": "Bachelor of Commerce, Accountancy and Management", "school": "Karnataka State Open University", "period": "2011 to 2014", "note": "First Class" },
+    { "degree": "Diploma in Industrial Safety", "school": "National Institute of Labour Education and Management", "period": "2012", "note": "First Class" }
+  ],
+  "certifications": [
+    "Operational Excellence and Critical Thinking, Great Learning",
+    "Strategic Planning Foundations, LinkedIn Learning",
+    "Foundations of Business Strategy, Udemy",
+    "Introduction to Human Resource Management, Udemy",
+    "Operations Management, Udemy",
+    "International Certified Career Coach, Career Development Alliance (USA)",
+    "Data Visualization using Tableau, Great Learning",
+    "Human Resource Management, Great Learning",
+    "Canva Design Certificate, Canva"
+  ],
+  "languages": [
+    { "language": "English", "level": "Fluent" },
+    { "language": "Hindi", "level": "Native" },
+    { "language": "Arabic", "level": "Basic" }
+  ]
+}

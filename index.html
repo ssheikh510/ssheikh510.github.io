@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayed Sheikh | Senior Business Operations Leader</title>
+<meta name="description" content="Senior business operations leader scaling multi-brand food and beverage operations in Kuwait.">
+<meta name="theme-color" content="#0B3D91">
+<style>
+:root{
+  --primary:#0B3D91;
+  --secondary:#3BA7F2;
+  --tertiary:#7FE7D6;
+  --bg:#E8F6FF;
+  --card:#FFFFFF;
+  --text:#0B1F3A;
+  --muted:#4A5C78;
+  --border:#CFE3F4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1000px;margin:0 auto;padding:0 20px}
+[hidden]{display:none !important}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0}
+.brand{font-weight:700;color:var(--primary);font-size:1.05rem}
+.nav-links{display:flex;flex-wrap:wrap;gap:16px}
+.nav-links a{color:var(--text);font-size:.92rem}
+.nav-links a:hover{color:var(--secondary);text-decoration:none}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);color:#FFFFFF;padding:84px 0 64px}
+.badge{display:inline-block;background:var(--tertiary);color:var(--primary);font-size:.85rem;font-weight:600;padding:4px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:12px}
+.hero .tagline{font-size:clamp(1.05rem,2.2vw,1.3rem);opacity:.95;max-width:720px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:.95rem;border:2px solid #FFFFFF;color:#FFFFFF}
+.btn:hover{text-decoration:none;opacity:.9}
+.btn-solid{background:#FFFFFF;color:var(--primary)}
+.btn-outline{background:transparent}
+.focus-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.focus-tags span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:5px 12px;border-radius:999px;font-size:.85rem}
+
+/* Sections */
+section.block{padding:64px 0;border-bottom:1px solid var(--border)}
+section.block:last-of-type{border-bottom:none}
+.eyebrow{color:var(--secondary);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+h2{font-size:clamp(1.5rem,3vw,2rem);color:var(--primary);margin-bottom:24px}
+h3{font-size:1.1rem;color:var(--text)}
+p+p{margin-top:14px}
+.about p{color:var(--text);font-size:1.02rem}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:32px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:left;border-top:4px solid var(--tertiary)}
+.stat .value{font-size:1.7rem;font-weight:800;color:var(--primary);line-height:1.1}
+.stat .label{color:var(--muted);font-size:.9rem;margin-top:6px}
+
+/* Experience */
+.timeline{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;box-shadow:0 1px 3px rgba(11,61,145,.06)}
+.role-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.period{color:var(--secondary);font-weight:600;font-size:.9rem}
+.company{color:var(--muted);font-size:.95rem;margin:2px 0 10px}
+.card ul{padding-left:20px}
+.card li{margin:6px 0;color:var(--text)}
+
+/* Skills */
+.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:#EAF7F4;border:1px solid var(--tertiary);color:var(--text);padding:5px 11px;border-radius:999px;font-size:.88rem}
+
+/* Education, certs, languages */
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.list-plain{list-style:none}
+.list-plain li{padding:10px 0;border-bottom:1px solid var(--border)}
+.list-plain li:last-child{border-bottom:none}
+.muted{color:var(--muted);font-size:.92rem}
+
+/* Contact */
+.contact{background:var(--primary);color:#FFFFFF;border-radius:16px;padding:44px 28px;text-align:center}
+.contact h2{color:#FFFFFF}
+.contact p{opacity:.92}
+.contact .btn-row{justify-content:center}
+
+/* Footer */
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* Error banner */
+#error{margin:24px auto;max-width:900px;background:#FDECEC;border:1px solid #E4A3A3;color:#7A1F1F;padding:14px 18px;border-radius:10px}
+
+@media (max-width:640px){
+  .nav-links{gap:10px}
+  .nav-links a{font-size:.85rem}
+  section.block{padding:48px 0}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" id="brand">Sayed Sheikh</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#stats">Impact</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div id="error" class="container" hidden></div>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="badge" id="availability"></span>
+      <h1 id="headline"></h1>
+      <p class="tagline" id="tagline"></p>
+      <div class="btn-row" id="hero-buttons"></div>
+      <div class="focus-tags" id="focus"></div>
+    </div>
+  </section>
+
+  <section class="block about" id="about">
+    <div class="container">
+      <p class="eyebrow">About</p>
+      <h2>Operations that scale without losing control</h2>
+      <div id="about-text"></div>
+    </div>
+  </section>
+
+  <section class="block" id="stats">
+    <div class="container">
+      <p class="eyebrow">Impact</p>
+      <h2>Results across the portfolio</h2>
+      <div class="stats" id="stats-grid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="container">
+      <p class="eyebrow">Experience</p>
+      <h2>Professional journey</h2>
+      <div class="timeline" id="experience-list"></div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="container">
+      <p class="eyebrow">Skills</p>
+      <h2>What I bring</h2>
+      <div class="skill-groups" id="skills-list"></div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">Education</p>
+        <h2>Education</h2>
+        <ul class="list-plain" id="education-list"></ul>
+      </div>
+      <div>
+        <p class="eyebrow">Development</p>
+        <h2>Certifications</h2>
+        <ul class="list-plain" id="cert-list"></ul>
+        <h3 style="margin-top:28px">Languages</h3>
+        <ul class="list-plain" id="language-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="container">
+      <div class="contact">
+        <h2>Let's work together</h2>
+        <p id="contact-line"></p>
+        <div class="btn-row" id="contact-buttons"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" id="footer-text"></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  function esc(value) {
+    return String(value === undefined || value === null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function setText(id, text) {
+    var el = byId(id);
+    if (el) el.textContent = text || "";
+  }
+
+  function setHtml(id, html) {
+    var el = byId(id);
+    if (el) el.innerHTML = html;
+  }
+
+  function arr(value) {
+    return Array.isArray(value) ? value : [];
+  }
+
+  function showError(message) {
+    var box = byId("error");
+    if (box) {
+      box.hidden = false;
+      box.textContent = message;
+    }
+    if (window.console) console.error(message);
+  }
+
+  function renderSite(data) {
+    var site = data.site || {};
+    var profile = data.profile || {};
+
+    if (site.title) document.title = site.title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta && site.description) meta.setAttribute("content", site.description);
+
+    setText("brand", profile.name);
+    setText("availability", profile.availability);
+    setText("headline", profile.headline);
+    setText("tagline", profile.tagline);
+
+    var buttons = [];
+    if (profile.email) buttons.push('<a class="btn btn-solid" href="mailto:' + esc(profile.email) + '">Email me</a>');
+    if (profile.linkedin) buttons.push('<a class="btn btn-outline" href="' + esc(profile.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>');
+    if (profile.cvUrl) buttons.push('<a class="btn btn-outline" href="' + esc(profile.cvUrl) + '" download>Download CV</a>');
+    setHtml("hero-buttons", buttons.join(""));
+
+    setHtml("focus", arr(data.focus).map(function (f) {
+      return "<span>" + esc(f) + "</span>";
+    }).join(""));
+  }
+
+  function renderAbout(data) {
+    setHtml("about-text", arr(data.about).map(function (p) {
+      return "<p>" + esc(p) + "</p>";
+    }).join(""));
+  }
+
+  function renderStats(data) {
+    setHtml("stats-grid", arr(data.stats).map(function (s) {
+      return '<div class="stat"><div class="value">' + esc(s.value) +
+             '</div><div class="label">' + esc(s.label) + '</div></div>';
+    }).join(""));
+  }
+
+  function renderExperience(data) {
+    setHtml("experience-list", arr(data.experience).map(function (job) {
+      var bullets = arr(job.bullets).map(function (b) {
+        return "<li>" + esc(b) + "</li>";
+      }).join("");
+      return '<article class="card">' +
+             '<div class="role-head"><h3>' + esc(job.role) + '</h3>' +
+             '<span class="period">' + esc(job.period) + '</span></div>' +
+             '<p class="company">' + esc(job.company) +
+             (job.location ? ' · ' + esc(job.location) : '') + '</p>' +
+             '<ul>' + bullets + '</ul></article>';
+    }).join(""));
+  }
+
+  function renderSkills(data) {
+    setHtml("skills-list", arr(data.skills).map(function (group) {
+      var chips = arr(group.items).map(function (item) {
+        return '<span class="chip">' + esc(item) + '</span>';
+      }).join("");
+      return '<div class="card"><h3>' + esc(group.group) + '</h3>' +
+             '<div class="chips">' + chips + '</div></div>';
+    }).join(""));
+  }
+
+  function renderEducation(data) {
+    setHtml("education-list", arr(data.education).map(function (e) {
+      return '<li><strong>' + esc(e.degree) + '</strong><br>' +
+             '<span class="muted">' + esc(e.school) +
+             (e.period ? ' · ' + esc(e.period) : '') +
+             (e.note ? ' · ' + esc(e.note) : '') + '</span></li>';
+    }).join(""));
+  }
+
+  function renderCerts(data) {
+    setHtml("cert-list", arr(data.certifications).map(function (c) {
+      return "<li>" + esc(c) + "</li>";
+    }).join(""));
+  }
+
+  function renderLanguages(data) {
+    setHtml("language-list", arr(data.languages).map(function (l) {
+      return '<li>' + esc(l.language) + ' · <span class="muted">' + esc(l.level) + '</span></li>';
+    }).join(""));
+  }
+
+  function renderContact(data) {
+    var profile = data.profile || {};
+    var line = [];
+    if (profile.location) line.push(profile.location);
+    if (profile.phone) line.push(profile.phone);
+    setText("contact-line", line.join("  |  "));
+
+    var buttons = [];
+    if (profile.email) buttons.push('<a class="btn btn-solid" href="mailto:' + esc(profile.email) + '">Email me</a>');
+    if (profile.linkedin) buttons.push('<a class="btn btn-outline" href="' + esc(profile.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>');
+    if (profile.github) buttons.push('<a class="btn btn-outline" href="' + esc(profile.github) + '" target="_blank" rel="noopener">GitHub</a>');
+    if (profile.cvUrl) buttons.push('<a class="btn btn-outline" href="' + esc(profile.cvUrl) + '" download>Download CV</a>');
+    setHtml("contact-buttons", buttons.join(""));
+
+    setText("footer-text", "© " + new Date().getFullYear() + " " + (profile.name || "") + ". Built on GitHub Pages.");
+  }
+
+  function renderAll(data) {
+    renderSite(data);
+    renderAbout(data);
+    renderStats(data);
+    renderExperience(data);
+    renderSkills(data);
+    renderEducation(data);
+    renderCerts(data);
+    renderLanguages(data);
+    renderContact(data);
+  }
+
+  function init() {
+    fetch("content.json", { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("content.json could not be loaded (HTTP " + response.status + ").");
+        }
+        return response.json();
+      })
+      .then(function (data) {
+        renderAll(data);
+      })
+      .catch(function (err) {
+        showError("Content could not be loaded. " + (err && err.message ? err.message : "") +
+                  " If you opened this file directly from your computer, publish it on GitHub Pages or run it through a local web server.");
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
